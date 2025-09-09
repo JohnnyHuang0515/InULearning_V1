@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>個人資料 - InU Learning【因你而學】</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex h-screen bg-white">
+        <!-- 側邊欄 -->
+        <aside class="w-64 bg-blue-800 text-white flex flex-col">
+            <a class="block" href="../index.html">
+                <div class="flex items-center justify-center p-6 hover:bg-blue-700">
+                    <img alt="InU Learning Logo" class="w-24 h-24 rounded-full"
+                        src="http://localhost/shared/image/InULearning_logo.png" />
+                </div>
+                <div class="px-6 pb-4 hover:bg-blue-700">
+                    <h1 class="text-xl font-bold text-center">InU Learning</h1>
+                    <p class="text-sm text-center">【因你而學】</p>
+                </div>
+            </a>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="../index.html">
+                    <span class="material-icons">home</span>
+                    <span class="ml-3">家長儀表板</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="children.html">
+                    <span class="material-icons">family_restroom</span>
+                    <span class="ml-3">子女管理</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="progress.html">
+                    <span class="material-icons">trending_up</span>
+                    <span class="ml-3">學習進度</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="reports.html">
+                    <span class="material-icons">assessment</span>
+                    <span class="ml-3">學習報告</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg"
+                    href="communication.html">
+                    <span class="material-icons">chat</span>
+                    <span class="ml-3">親師溝通</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 bg-blue-700 rounded-lg" href="profile.html">
+                    <span class="material-icons">person</span>
+                    <span class="ml-3">個人資料</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-blue-700">
+                <button id="logoutBtn"
+                    class="w-full flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg">
+                    <span class="material-icons">logout</span>
+                    <span class="ml-3">登出</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 頂部導航 -->
+            <header class="flex justify-between items-center p-4 bg-white border-b">
+                <div class="flex items-center flex-1">
+                    <button class="text-gray-500 focus:outline-none lg:hidden">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="relative text-gray-600 focus-within:text-gray-400 ml-4 flex-1 max-w-md">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-2">
+                            <button class="p-1 focus:outline-none" type="submit">
+                                <span class="material-icons">search</span>
+                            </button>
+                        </span>
+                        <input autocomplete="off"
+                            class="py-2 text-sm text-gray-700 bg-gray-200 rounded-md pl-10 focus:outline-none focus:bg-white focus:text-gray-900 w-full"
+                            name="q" placeholder="搜尋..." type="search" />
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="userInfo" class="hidden">
+                        <span class="text-sm text-gray-600">歡迎，</span>
+                        <span id="userName" class="text-sm font-medium text-blue-600"></span>
+                    </div>
+                    <div id="authButtons">
+                        <a class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                            href="http://localhost/login.html">登入</a>
+                        <a class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+                            href="http://localhost/register.html">註冊</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主要內容 -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
+                <div class="container mx-auto px-6 py-8">
+                    <!-- 頁面標題 -->
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">個人資料</h1>
+                        <p class="text-gray-600">管理您的帳號資訊與通知偏好設定</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- 個人資料卡片 -->
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">基本資料</h2>
+                                <form id="profileForm" class="space-y-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">姓名</label>
+                                            <input type="text" id="name" name="name" class="form-control" value="張小明"
+                                                required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">電子郵件</label>
+                                            <input type="email" id="email" name="email" class="form-control"
+                                                value="zhang@example.com" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">手機號碼</label>
+                                            <input type="tel" id="phone" name="phone" class="form-control"
+                                                value="0912-345-678">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">身分證字號</label>
+                                            <input type="text" id="idNumber" name="idNumber" class="form-control"
+                                                value="A123456789" readonly>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">地址</label>
+                                        <input type="text" id="address" name="address" class="form-control"
+                                            value="台北市信義區信義路五段7號">
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit" class="btn">儲存變更</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- 密碼變更 -->
+                            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">密碼變更</h2>
+                                <form id="passwordForm" class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">目前密碼</label>
+                                        <input type="password" id="currentPassword" name="currentPassword"
+                                            class="form-control" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">新密碼</label>
+                                        <input type="password" id="newPassword" name="newPassword" class="form-control"
+                                            required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">確認新密碼</label>
+                                        <input type="password" id="confirmPassword" name="confirmPassword"
+                                            class="form-control" required>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit" class="btn">變更密碼</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- 通知設定 -->
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <h2 class="text-xl font-semibold text-gray-800 mb-4">通知設定</h2>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="text-sm font-medium text-gray-700">學習進度通知</h3>
+                                            <p class="text-sm text-gray-500">當子女完成學習任務時發送通知</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="progressNotification" class="sr-only peer"
+                                                checked>
+                                            <div
+                                                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600">
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="text-sm font-medium text-gray-700">成績報告通知</h3>
+                                            <p class="text-sm text-gray-500">當有新的成績報告時發送通知</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="reportNotification" class="sr-only peer" checked>
+                                            <div
+                                                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600">
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="text-sm font-medium text-gray-700">教師訊息通知</h3>
+                                            <p class="text-sm text-gray-500">當教師發送訊息時發送通知</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="messageNotification" class="sr-only peer"
+                                                checked>
+                                            <div
+                                                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600">
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <h3 class="text-sm font-medium text-gray-700">系統公告通知</h3>
+                                            <p class="text-sm text-gray-500">接收系統重要公告與更新通知</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="systemNotification" class="sr-only peer">
+                                            <div
+                                                class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600">
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 側邊欄 -->
+                        <div class="lg:col-span-1">
+                            <!-- 帳號資訊 -->
+                            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                                <h2 class="text-lg font-semibold text-gray-800 mb-4">帳號資訊</h2>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-3">account_circle</span>
+                                        <div>
+                                            <p class="text-sm text-gray-600">帳號狀態</p>
+                                            <p class="text-sm font-medium text-green-600">已驗證</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-3">calendar_today</span>
+                                        <div>
+                                            <p class="text-sm text-gray-600">註冊日期</p>
+                                            <p class="text-sm font-medium text-gray-800">2024年1月15日</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-gray-400 mr-3">access_time</span>
+                                        <div>
+                                            <p class="text-sm text-gray-600">最後登入</p>
+                                            <p class="text-sm font-medium text-gray-800">2024年1月15日 14:30</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 子女資訊 -->
+                            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                                <h2 class="text-lg font-semibold text-gray-800 mb-4">子女資訊</h2>
+                                <div class="space-y-3">
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <img src="https://via.placeholder.com/40x40" alt="子女頭像"
+                                            class="w-10 h-10 rounded-full mr-3">
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-gray-800">張小明</p>
+                                            <p class="text-xs text-gray-500">三年級</p>
+                                        </div>
+                                        <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                                    </div>
+                                    <div class="flex items-center p-3 bg-gray-50 rounded-lg">
+                                        <img src="https://via.placeholder.com/40x40" alt="子女頭像"
+                                            class="w-10 h-10 rounded-full mr-3">
+                                        <div class="flex-1">
+                                            <p class="text-sm font-medium text-gray-800">張小華</p>
+                                            <p class="text-xs text-gray-500">一年級</p>
+                                        </div>
+                                        <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <a href="children.html" class="btn btn-outline btn-sm w-full">管理子女</a>
+                                </div>
+                            </div>
+
+                            <!-- 快速操作 -->
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <h2 class="text-lg font-semibold text-gray-800 mb-4">快速操作</h2>
+                                <div class="space-y-2">
+                                    <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-blue-600 mr-3">download</span>
+                                            <span class="text-sm text-gray-700">下載個人資料</span>
+                                        </div>
+                                    </button>
+                                    <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-orange-600 mr-3">security</span>
+                                            <span class="text-sm text-gray-700">安全設定</span>
+                                        </div>
+                                    </button>
+                                    <button class="w-full text-left p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                                        <div class="flex items-center">
+                                            <span class="material-icons text-red-600 mr-3">delete</span>
+                                            <span class="text-sm text-gray-700">刪除帳號</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 載入指示器 -->
+    <div id="loadingIndicator"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+            <span class="text-gray-700">處理中...</span>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // 頁面初始化
+        document.addEventListener('DOMContentLoaded', function () {
+            // 初始化認證
+            const auth = new ParentAuthManager();
+
+            // 表單提交處理
+            document.getElementById('profileForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                // 處理個人資料更新
+                showNotification('個人資料已更新', 'success');
+            });
+
+            document.getElementById('passwordForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                // 處理密碼變更
+                showNotification('密碼已變更', 'success');
+            });
+
+            // 登出按鈕
+            document.getElementById('logoutBtn').addEventListener('click', function () {
+                auth.logout();
+            });
+        });
+    </script>
+</body>
+
+</html>

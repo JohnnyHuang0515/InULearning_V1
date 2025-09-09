@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>學習儀表板 - InU Learning【因你而學】</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex h-screen bg-white">
+        <!-- 側邊欄 -->
+        <aside class="w-64 bg-blue-800 text-white flex flex-col">
+            <a class="block" href="../index.html">
+                <div class="flex items-center justify-center p-6 hover:bg-blue-700">
+                    <img alt="InU Learning Logo" class="w-24 h-24 rounded-full"
+                        src="/shared/image/InULearning_logo.png" />
+                </div>
+                <div class="px-6 pb-4 hover:bg-blue-700">
+                    <h1 class="text-xl font-bold text-center">InU Learning</h1>
+                    <p class="text-sm text-center">【因你而學】</p>
+                </div>
+            </a>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="../index.html">
+                    <span class="material-icons">school</span>
+                    <span class="ml-3">學生練功專區</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 bg-blue-700 rounded-lg" href="dashboard.html">
+                    <span class="material-icons">dashboard</span>
+                    <span class="ml-3">學習儀表板</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="exercise.html">
+                    <span class="material-icons">quiz</span>
+                    <span class="ml-3">開始練習</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="history.html">
+                    <span class="material-icons">history</span>
+                    <span class="ml-3">學習歷程</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="profile.html">
+                    <span class="material-icons">person</span>
+                    <span class="ml-3">個人資料</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-blue-700">
+                <button id="logoutBtn"
+                    class="w-full flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg">
+                    <span class="material-icons">logout</span>
+                    <span class="ml-3">登出</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 頂部導航 -->
+            <header class="flex justify-between items-center p-4 bg-white border-b">
+                <div class="flex items-center flex-1">
+                    <button class="text-gray-500 focus:outline-none lg:hidden">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="relative text-gray-600 focus-within:text-gray-400 ml-4 flex-1 max-w-md">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-2">
+                            <button class="p-1 focus:outline-none" type="submit">
+                                <span class="material-icons">search</span>
+                            </button>
+                        </span>
+                        <input autocomplete="off"
+                            class="py-2 text-sm text-gray-700 bg-gray-200 rounded-md pl-10 focus:outline-none focus:bg-white focus:text-gray-900 w-full"
+                            name="q" placeholder="搜尋題目或知識點..." type="search" />
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="userInfo" class="hidden">
+                        <span class="text-sm text-gray-600">歡迎，</span>
+                        <span id="userName" class="text-sm font-medium text-blue-600"></span>
+                    </div>
+                    <div id="authButtons">
+                        <a class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                            href="/login.html">登入</a>
+                        <a class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+                            href="register.html">註冊</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主要內容 -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
+                <div class="container mx-auto px-6 py-8">
+                    <!-- 歡迎區塊 -->
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-lg p-8 mb-8">
+                        <h1 class="text-3xl font-bold mb-4">學習儀表板</h1>
+                        <p class="text-xl mb-6">查看您的學習進度與 AI 分析結果</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="location.href='exercise.html'"
+                                class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                <span class="material-icons mr-2">play_arrow</span>
+                                開始新練習
+                            </button>
+                            <button onclick="location.href='history.html'"
+                                class="bg-blue-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-400 transition-colors">
+                                <span class="material-icons mr-2">history</span>
+                                查看歷程
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 學習統計卡片（與 history.html 同步欄位） -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">總練習次數</p>
+                                    <p id="totalSessions" class="text-2xl font-bold text-blue-600">0</p>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <span class="material-icons text-blue-600">assignment</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">總題數</p>
+                                    <p id="totalQuestions" class="text-2xl font-bold text-green-600">0</p>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-lg">
+                                    <span class="material-icons text-green-600">quiz</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">平均正確率</p>
+                                    <p id="avgAccuracy" class="text-2xl font-bold text-orange-600">0%</p>
+                                </div>
+                                <div class="bg-orange-100 p-3 rounded-lg">
+                                    <span class="material-icons text-orange-600">trending_up</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">總學習時數</p>
+                                    <p id="totalTime" class="text-2xl font-bold text-purple-600">0 分</p>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-lg">
+                                    <span class="material-icons text-purple-600">schedule</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 科目表現分析 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <!-- 科目正確率圖表 -->
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">各科目表現</h3>
+                            <div id="subjectChart" class="h-100">
+                                <!-- 圖表將由 JavaScript 動態生成 -->
+                                <div class="flex items-center justify-center h-full text-gray-500">
+                                    <span class="material-icons mr-2">bar_chart</span>
+                                    載入圖表中...
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 學習趨勢 -->
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4">學習趨勢</h3>
+                            <div id="trendChart" class="h-100">
+                                <!-- 圖表將由 JavaScript 動態生成 -->
+                                <div class="flex items-center justify-center h-full text-gray-500">
+                                    <span class="material-icons mr-2">trending_up</span>
+                                    載入圖表中...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI 弱點分析 -->
+                    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">AI 弱點分析</h3>
+                        <div id="weaknessAnalysis" class="space-y-4">
+                            <!-- 弱點分析將由 JavaScript 動態生成 -->
+                            <div class="flex items-center justify-center py-8 text-gray-500">
+                                <span class="material-icons mr-2">psychology</span>
+                                載入 AI 分析中...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 推薦練習 -->
+                    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">推薦練習</h3>
+                        <div id="recommendedExercises" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- 推薦練習將由 JavaScript 動態生成 -->
+                            <div class="flex items-center justify-center py-8 text-gray-500">
+                                <span class="material-icons mr-2">recommend</span>
+                                載入推薦中...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最近練習記錄 -->
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">最近練習記錄</h3>
+                        <div id="recentSessions" class="space-y-4">
+                            <!-- 最近練習記錄將由 JavaScript 動態生成 -->
+                            <div class="flex items-center justify-center py-8 text-gray-500">
+                                <span class="material-icons mr-2">history</span>
+                                載入記錄中...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/utils/auth.js"></script>
+    <script src="../js/api/learning.js"></script>
+    <script src="../js/api/ai-analysis.js"></script>
+    <script src="../js/components/charts.js"></script>
+    <script src="../js/pages/dashboard.js"></script>
+</body>
+
+</html>

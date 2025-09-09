@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>學習進度 - InU Learning【因你而學】</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex h-screen bg-white">
+        <!-- 側邊欄 -->
+        <aside class="w-64 bg-blue-800 text-white flex flex-col">
+            <a class="block" href="../index.html">
+                <div class="flex items-center justify-center p-6 hover:bg-blue-700">
+                    <img alt="InU Learning Logo" class="w-24 h-24 rounded-full"
+                        src="http://localhost/shared/image/InULearning_logo.png" />
+                </div>
+                <div class="px-6 pb-4 hover:bg-blue-700">
+                    <h1 class="text-xl font-bold text-center">InU Learning</h1>
+                    <p class="text-sm text-center">【因你而學】</p>
+                </div>
+            </a>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="../index.html">
+                    <span class="material-icons">home</span>
+                    <span class="ml-3">家長儀表板</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="children.html">
+                    <span class="material-icons">family_restroom</span>
+                    <span class="ml-3">子女管理</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 bg-blue-700 rounded-lg" href="progress.html">
+                    <span class="material-icons">trending_up</span>
+                    <span class="ml-3">學習進度</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="reports.html">
+                    <span class="material-icons">assessment</span>
+                    <span class="ml-3">學習報告</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg"
+                    href="communication.html">
+                    <span class="material-icons">chat</span>
+                    <span class="ml-3">親師溝通</span>
+                </a>
+                <a class="flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg" href="profile.html">
+                    <span class="material-icons">person</span>
+                    <span class="ml-3">個人資料</span>
+                </a>
+            </nav>
+            <div class="p-4 border-t border-blue-700">
+                <button id="logoutBtn"
+                    class="w-full flex items-center px-4 py-2 text-gray-100 hover:bg-blue-700 rounded-lg">
+                    <span class="material-icons">logout</span>
+                    <span class="ml-3">登出</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主要內容區 -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- 頂部導航 -->
+            <header class="flex justify-between items-center p-4 bg-white border-b">
+                <div class="flex items-center flex-1">
+                    <button class="text-gray-500 focus:outline-none lg:hidden">
+                        <span class="material-icons">menu</span>
+                    </button>
+                    <div class="relative text-gray-600 focus-within:text-gray-400 ml-4 flex-1 max-w-md">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-2">
+                            <button class="p-1 focus:outline-none" type="submit">
+                                <span class="material-icons">search</span>
+                            </button>
+                        </span>
+                        <input autocomplete="off"
+                            class="py-2 text-sm text-gray-700 bg-gray-200 rounded-md pl-10 focus:outline-none focus:bg-white focus:text-gray-900 w-full"
+                            name="q" placeholder="搜尋..." type="search" />
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="userInfo" class="hidden">
+                        <span class="text-sm text-gray-600">歡迎，</span>
+                        <span id="userName" class="text-sm font-medium text-blue-600"></span>
+                    </div>
+                    <div id="authButtons">
+                        <a class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                            href="http://localhost/login.html">登入</a>
+                        <a class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+                            href="http://localhost/register.html">註冊</a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主要內容 -->
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
+                <div class="container mx-auto px-6 py-8">
+                    <!-- 頁面標題 -->
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">學習進度</h1>
+                        <p class="text-gray-600">追蹤子女的學習進度與表現</p>
+                    </div>
+
+                    <!-- 子女選擇器 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-semibold text-gray-800">選擇子女</h2>
+                            <div class="flex space-x-2">
+                                <button class="btn btn-outline btn-sm" onclick="switchChild('all')">全部子女</button>
+                                <button class="btn btn-outline btn-sm" onclick="switchChild('compare')">比較模式</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="childrenSelector">
+                            <!-- 子女卡片將由 JavaScript 動態載入 -->
+                        </div>
+                    </div>
+
+                    <!-- 進度概覽 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-blue-100 text-blue-600">
+                                    <span class="material-icons">school</span>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">總學習時數 (分鐘)</p>
+                                    <p id="totalStudyMinutes" class="text-2xl font-bold text-gray-900">載入中...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-green-100 text-green-600">
+                                    <span class="material-icons">check_circle</span>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">完成測驗次數</p>
+                                    <p id="totalSessions" class="text-2xl font-bold text-gray-900">載入中...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
+                                    <span class="material-icons">star</span>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">平均分數</p>
+                                    <p id="averageScore" class="text-2xl font-bold text-gray-900">載入中...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 rounded-full bg-purple-100 text-purple-600">
+                                    <span class="material-icons">trending_up</span>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">進步幅度</p>
+                                    <p class="text-2xl font-bold text-gray-900">+12.5%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 科目進度 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- 科目進度圖表 -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">科目進度</h2>
+                            <div class="space-y-4">
+                                <div class="subject-progress">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700">數學</span>
+                                        <span class="text-sm text-gray-500">85%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="subject-progress">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700">國語</span>
+                                        <span class="text-sm text-gray-500">92%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-green-600 h-2 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="subject-progress">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700">英文</span>
+                                        <span class="text-sm text-gray-500">78%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-yellow-600 h-2 rounded-full" style="width: 78%"></div>
+                                    </div>
+                                </div>
+                                <div class="subject-progress">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="text-sm font-medium text-gray-700">自然</span>
+                                        <span class="text-sm text-gray-500">88%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-600 h-2 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 學習趨勢 -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">學習趨勢</h2>
+                            <div class="space-y-4">
+                                <div class="trend-item flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-green-600 mr-3">trending_up</span>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-700">數學成績提升</p>
+                                            <p class="text-xs text-gray-500">過去一週</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-medium text-green-600">+8.5%</span>
+                                </div>
+                                <div class="trend-item flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-blue-600 mr-3">schedule</span>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-700">學習時間增加</p>
+                                            <p class="text-xs text-gray-500">過去一週</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-medium text-blue-600">+2.3 小時</span>
+                                </div>
+                                <div class="trend-item flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center">
+                                        <span class="material-icons text-yellow-600 mr-3">assignment</span>
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-700">完成任務數</p>
+                                            <p class="text-xs text-gray-500">過去一週</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-medium text-yellow-600">+15 個</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 最近活動 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">最近學習活動</h2>
+                        <div id="recentActivitiesContainer" class="space-y-4">
+                            <!-- 學習活動將由 JavaScript 動態載入 -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 載入指示器 -->
+    <div id="loadingIndicator"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+            <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
+            <span class="text-gray-700">處理中...</span>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // 頁面初始化
+        document.addEventListener('DOMContentLoaded', function () {
+            // 初始化認證
+            // const auth = new ParentAuthManager(); // auth.js 中已有全域 parentAuth 實例
+
+            // 登出按鈕
+            document.getElementById('logoutBtn').addEventListener('click', function () {
+                parentAuth.logout();
+            });
+
+            // 載入子女列表
+            loadChildren();
+
+            // 載入匯總統計數據 (預設載入全部)
+            loadSummaryStats();
+            // 預設情況下，可以清空或顯示提示訊息
+            clearRecentActivities();
+        });
+
+        async function loadSummaryStats(childId = null) {
+            const minutesElement = document.getElementById('totalStudyMinutes');
+            const sessionsElement = document.getElementById('totalSessions');
+            const scoreElement = document.getElementById('averageScore');
+
+            // 讓使用者知道正在載入
+            if (minutesElement) minutesElement.textContent = '計算中...';
+            if (sessionsElement) sessionsElement.textContent = '計算中...';
+            if (scoreElement) scoreElement.textContent = '計算中...';
+
+            let url = `/api/v1/parent/summary/stats?t=${Date.now()}`;
+            if (childId) {
+                url += `&child_id=${childId}`;
+            }
+
+            try {
+                const response = await fetch(url, {
+                    headers: {
+                        'Authorization': `Bearer ${parentAuth.getToken()}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('無法獲取匯總數據');
+                }
+
+                const data = await response.json();
+
+                const minutes = data.total_study_minutes || 0;
+                if (minutesElement) {
+                    minutesElement.textContent = `${minutes.toFixed(1)} 分鐘`;
+                }
+
+                const sessions = data.total_sessions || 0;
+                if (sessionsElement) {
+                    sessionsElement.textContent = `${sessions} 次`;
+                }
+
+                const score = data.average_score || 0;
+                if (scoreElement) {
+                    scoreElement.textContent = `${score.toFixed(1)} 分`;
+                }
+
+            } catch (error) {
+                console.error('載入匯總數據失敗:', error);
+                if (minutesElement) {
+                    minutesElement.textContent = '讀取失敗';
+                    minutesElement.classList.add('text-red-500');
+                }
+                if (sessionsElement) {
+                    sessionsElement.textContent = '讀取失敗';
+                    sessionsElement.classList.add('text-red-500');
+                }
+                if (scoreElement) {
+                    scoreElement.textContent = '讀取失敗';
+                    scoreElement.classList.add('text-red-500');
+                }
+            }
+        }
+
+        async function loadChildren() {
+            const selector = document.getElementById('childrenSelector');
+            if (!selector) return;
+
+            // 顯示載入狀態
+            selector.innerHTML = '<p class="text-gray-500">正在載入子女列表...</p>';
+
+            try {
+                const response = await fetch(`/api/v1/parent/children?t=${Date.now()}`, {
+                    headers: {
+                        'Authorization': `Bearer ${parentAuth.getToken()}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`無法獲取子女列表 (${response.status})`);
+                }
+
+                const children = await response.json();
+                selector.innerHTML = ''; // 清空載入提示
+
+                if (children.length === 0) {
+                    selector.innerHTML = '<p class="text-gray-500">尚未新增任何子女。</p>';
+                    return;
+                }
+
+                children.forEach(child => {
+                    const card = document.createElement('div');
+                    card.className = 'child-card p-4 border rounded-lg cursor-pointer hover:bg-blue-50 transition-colors';
+                    card.onclick = () => selectChild(child.id);
+
+                    const gradeText = child.grade ? `${child.grade}年級` : '年級未設定';
+                    const avatarUrl = (child.avatar && child.avatar.startsWith('http')) ? child.avatar : 'https://via.placeholder.com/50x50';
+
+                    card.innerHTML = `
+                        <div class="flex items-center">
+                            <img src="${avatarUrl}" alt="子女頭像"
+                                class="w-12 h-12 rounded-full mr-3">
+                            <div>
+                                <h3 class="font-medium text-gray-800">${child.name}</h3>
+                                <p class="text-sm text-gray-500">${gradeText}</p>
+                            </div>
+                        </div>
+                    `;
+                    selector.appendChild(card);
+                });
+
+                // 預設選中第一個子女
+                if (children.length > 0) {
+                    const firstCard = selector.querySelector('.child-card');
+                    if (firstCard) {
+                        firstCard.click();
+                    }
+                }
+
+            } catch (error) {
+                console.error('載入子女列表失敗:', error);
+                selector.innerHTML = '<p class="text-red-500">無法載入子女列表，請稍後再試。</p>';
+                alert(error.message);
+            }
+        }
+
+        async function loadRecentActivities(childId) {
+            const container = document.getElementById('recentActivitiesContainer');
+            if (!container) return;
+            container.innerHTML = '<p class="text-gray-500">正在載入最近活動...</p>';
+
+            try {
+                const response = await fetch(`/api/v1/parent/children/${childId}/activities?limit=5&t=${Date.now()}`, {
+                    headers: { 'Authorization': `Bearer ${parentAuth.getToken()}` }
+                });
+
+                if (!response.ok) throw new Error('無法獲取最近活動');
+
+                const activities = await response.json();
+                container.innerHTML = '';
+
+                if (activities.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500">這位子女最近沒有學習活動。</p>';
+                    return;
+                }
+
+                activities.forEach(session => {
+                    const accuracyColor = session.accuracy_rate >= 60 ? 'text-green-600' : 'text-red-600';
+                    const timeSpent = session.time_spent ? `${Math.floor(session.time_spent / 60)}分${session.time_spent % 60}秒` : 'N/A';
+
+                    const activityElement = document.createElement('div');
+                    activityElement.className = 'flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50';
+
+                    activityElement.innerHTML = `
+                        <div class="flex items-center flex-1 min-w-0">
+                            <div class="flex-shrink-0 mr-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-blue-600">history</span>
+                                </div>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-semibold text-gray-800 truncate">${session.session_name || '練習紀錄'}</p>
+                                <div class="flex items-center text-xs text-gray-500 mt-1 flex-wrap">
+                                    <span class="material-icons text-sm mr-1">calendar_today</span>
+                                    <span>${new Date(session.start_time).toLocaleDateString()}</span>
+                                    <span class="mx-2">|</span>
+                                    <span class="material-icons text-sm mr-1">timer</span>
+                                    <span>${timeSpent}</span>
+                                    <span class="mx-2">|</span>
+                                    <span class="material-icons text-sm mr-1">list_alt</span>
+                                    <span>${session.question_count || 0} 題</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-6 ml-4 text-sm text-center">
+                            <div>
+                                <p class="font-medium">${session.correct_count || 0}/${session.question_count || 0}</p>
+                                <p class="text-xs text-gray-500">正確題數</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold ${accuracyColor}">${session.accuracy_rate.toFixed(1)}%</p>
+                                <p class="text-xs text-gray-500">正確率</p>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-blue-600">${session.total_score.toFixed(0)}</p>
+                                <p class="text-xs text-gray-500">總分</p>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(activityElement);
+                });
+
+            } catch (error) {
+                console.error('載入最近活動失敗:', error);
+                container.innerHTML = '<p class="text-red-500">無法載入最近活動。</p>';
+            }
+        }
+
+        function clearRecentActivities() {
+            const container = document.getElementById('recentActivitiesContainer');
+            if (container) {
+                container.innerHTML = '<p class="text-gray-500">請選擇一位子女以查看其最近的學習活動。</p>';
+            }
+        }
+
+        // 子女選擇功能
+        function selectChild(childId) {
+            // 移除所有選中狀態
+            document.querySelectorAll('.child-card').forEach(card => {
+                card.classList.remove('bg-blue-100', 'border-blue-500');
+                card.classList.add('hover:bg-blue-50');
+            });
+
+            // 添加選中狀態
+            // 使用 event.currentTarget 來確保選中的是綁定事件的元素
+            const selectedCard = event.currentTarget;
+            if (selectedCard) {
+                selectedCard.classList.remove('hover:bg-blue-50');
+                selectedCard.classList.add('bg-blue-100', 'border-blue-500');
+            }
+
+            // 載入該子女的統計數據和最近活動
+            loadSummaryStats(childId);
+            loadRecentActivities(childId);
+        }
+
+        function switchChild(mode) {
+            if (mode === 'all') {
+                // 顯示所有子女的綜合進度
+                loadSummaryStats(); // 不帶參數，載入全部
+                clearRecentActivities(); // 清空活動列表
+                // 取消所有卡片的選中狀態
+                document.querySelectorAll('.child-card').forEach(card => {
+                    card.classList.remove('bg-blue-100', 'border-blue-500');
+                    card.classList.add('hover:bg-blue-50');
+                });
+            } else if (mode === 'compare') {
+                // 顯示比較模式
+                console.log('比較模式待實現...');
+            }
+        }
+
+        function loadChildProgress(childId) {
+            // 這裡會載入特定子女的進度數據
+        }
+    </script>
+</body>
+
+</html>
